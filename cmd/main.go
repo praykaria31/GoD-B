@@ -6,6 +6,6 @@ import (
 )
 
 func main() {
-	fmt.Println("=============== Starting the Engine ====================")
+	fmt.Println("=============== Starting GOD-B ====================")
 	repl.REPL()
 }

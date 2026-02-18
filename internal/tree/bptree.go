@@ -43,14 +43,14 @@ func NewBTree[K cmp.Ordered, V any]() *BTree[K, V] { // return an instance to a 
 	return &BTree[K, V]{root: &bptreeNode[K, V]{isLeaf: true}}
 }
 
-// Response Types
+// response types
 type FindLeafResponse[K cmp.Ordered, V any] struct {
 	leafPointer *bptreeNode[K, V] // pointer to the leaf node
 	keyIndex    int               // index in the lead node
 }
 
 type InsertResponse[K cmp.Ordered, V any] struct {
-	leafPointer *bptreeNode[K, V] // which odeis it stored
+	leafPointer *bptreeNode[K, V] // which node is stored
 	keyIndex    int               // index of Key where it is stored
 	err         error
 }
@@ -77,11 +77,11 @@ func (t *BTree[K, V]) SplitBalanceLeaf(leafPointer *bptreeNode[K, V]) error {
 	//SPLITTING DONE
 
 	if leafPointer.parent == nil { // this leaf it self was the root
-		// We need to create a new root
-		// The median key (first key of right child) goes up
+		// we need to create a new root
+		// the median key (first key of right child) goes up
 		t.SplitBalanceRoot(leafPointer, newLeaf, newLeaf.key[0])
 	} else {
-		// Normal internal balancing
+		// normal internal balancing
 		t.SplitBalanceInternal(leafPointer.parent, newLeaf.key[0], newLeaf)
 	}
 
@@ -93,7 +93,7 @@ func (t *BTree[K, V]) SplitBalanceInternal(internalPointer *bptreeNode[K, V], me
 	// the internal pointer is the node where the medianKey and the newChild pointer will be inserted
 	// find the right index
 
-	// Binary Search for insertion index
+	// binary Search for insertion index
 	l, r := 0, internalPointer.numKeys
 	for l < r {
 		mid := int(uint(l+r) >> 1)
@@ -108,16 +108,16 @@ func (t *BTree[K, V]) SplitBalanceInternal(internalPointer *bptreeNode[K, V], me
 	// if index == keys.size() => append key and childrenPointer
 
 	if insertIndex == internalPointer.numKeys {
-		// Case: Append to end
+		// case: append to end
 		internalPointer.key[internalPointer.numKeys] = medianKey
 		internalPointer.children[internalPointer.numKeys+1] = newChildPointer
 		internalPointer.numKeys++
 	} else {
-		// Shift keys to the right
+		// shift keys to the right
 		copy(internalPointer.key[insertIndex+1:], internalPointer.key[insertIndex:internalPointer.numKeys])
 		internalPointer.key[insertIndex] = medianKey
 
-		// Shift children to the right
+		// shift children to the right
 		copy(internalPointer.children[insertIndex+2:], internalPointer.children[insertIndex+1:internalPointer.numKeys+1])
 		internalPointer.children[insertIndex+1] = newChildPointer
 
